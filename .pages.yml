@@ -1,5 +1,5 @@
 # Pages CMS setup for Shruti's Nest.
-# This tells the editing dashboard (app.pagescms.org) which parts of the website can be changed.
+# Each numbered item in the dashboard's left menu edits one part of the website, in page order.
 
 media:
   input: images
@@ -8,133 +8,209 @@ media:
   rename: safe
 
 content:
-  - name: website
-    label: Website content
+  - name: top
+    label: 1. Top of page (logo and headline)
+    icon: Home01
     type: file
-    path: content/site.json
+    path: content/top.json
     fields:
-      - name: tagline
+      - name: logo
+        label: Logo
+        description: Shown at the top, in the small bar that appears when scrolling, and in white in the footer. Use a PNG with a transparent background.
+        type: image
+      - name: headline
         label: Headline under the logo
         type: string
         required: true
-
-      - name: menu
-        label: Cake menu
+      - name: menu_labels
+        label: Menu button names
+        description: The names on the buttons that jump to each part of the page (top of page, scrolling bar and footer).
         type: object
         fields:
-          - name: title
-            label: Heading
+          - name: cakes
+            label: Cake menu button
             type: string
-          - name: intro
-            label: Line under the heading
+          - name: gallery
+            label: Gallery button
             type: string
-          - name: sections
-            label: Cake groups
-            description: Add, remove or drag groups to reorder them.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{name}'
-            fields:
-              - name: name
-                label: Group name
-                type: string
-                required: true
-              - name: flavours
-                label: Flavours
-                description: Separate flavours with commas. Put * after any flavour that contains nuts.
-                type: text
+          - name: about
+            label: Meet the baker button
+            type: string
+          - name: contact
+            label: Get in touch button
+            type: string
 
-      - name: contact
-        label: Get in touch
+  - name: menu
+    label: 2. Cake menu
+    icon: BirthdayCake
+    type: file
+    path: content/menu.json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: intro
+        label: Line under the heading
+        type: string
+      - name: sections
+        label: Cake groups
+        description: Add, remove or drag groups to reorder them.
         type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
         fields:
-          - name: title
-            label: Heading
+          - name: name
+            label: Group name
             type: string
-          - name: text
-            label: Message under the heading
+            required: true
+          - name: flavours
+            label: Flavours
+            description: Separate flavours with commas. Put * after any flavour that contains nuts.
             type: text
-          - name: whatsapp_number
-            label: WhatsApp number
-            description: Include the country code, for example +91 96641 25436. Leave empty to hide WhatsApp.
-            type: string
-          - name: whatsapp_message
-            label: Ready-made WhatsApp message
-            description: Text that appears in the chat box when someone taps "Chat on WhatsApp". They can change it before sending.
-            type: string
-          - name: instagram_handle
-            label: Instagram username
-            description: Without the @, for example shrutiznest. Leave empty to hide Instagram.
-            type: string
-          - name: qr_image
-            label: WhatsApp QR code
-            description: Shown on computers only. If the WhatsApp number changes, upload a new QR code here (in the WhatsApp app, Settings, then the QR icon next to your name).
+
+  - name: contact
+    label: 3. Get in touch (WhatsApp and Instagram)
+    icon: Call
+    type: file
+    path: content/contact.json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: text
+        label: Message under the heading
+        type: text
+      - name: whatsapp_number
+        label: WhatsApp number
+        description: Include the country code, for example +91 96641 25436. Leave empty to hide WhatsApp.
+        type: string
+      - name: whatsapp_message
+        label: Ready-made WhatsApp message
+        description: Text that appears in the chat box when someone taps the WhatsApp button. They can change it before sending.
+        type: string
+      - name: whatsapp_button
+        label: WhatsApp button text
+        type: string
+      - name: instagram_handle
+        label: Instagram username
+        description: Without the @, for example shrutiznest. Leave empty to hide Instagram.
+        type: string
+      - name: instagram_button
+        label: Instagram button text
+        type: string
+      - name: qr_image
+        label: WhatsApp QR code
+        description: Shown on computers only. If the WhatsApp number changes, upload a new QR code here (in the WhatsApp app, Settings, then the QR icon next to your name).
+        type: image
+      - name: qr_caption
+        label: Text under the QR code
+        type: string
+
+  - name: gallery
+    label: 4. Cake gallery
+    icon: Image01
+    type: file
+    path: content/gallery.json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: intro
+        label: Line under the heading
+        type: string
+      - name: show_more_button
+        label: Show more button text
+        description: The button under the first 10 photos on computers.
+        type: string
+      - name: photos
+        label: Photos
+        description: The first 10 show on computers before the Show more button. Drag photos to change the order.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{description}'
+        fields:
+          - name: image
+            label: Photo
+            description: JPG or PNG. Photos under 1 MB load fastest.
             type: image
+            required: true
+            options:
+              path: images/gallery
+          - name: description
+            label: Short description
+            description: Describe the cake in a few words, for example "Pink butterfly birthday cake". Used for people who use screen readers and by search engines.
+            type: string
 
-      - name: gallery
-        label: Cake gallery
-        type: object
-        fields:
-          - name: title
-            label: Heading
-            type: string
-          - name: intro
-            label: Line under the heading
-            type: string
-          - name: photos
-            label: Photos
-            description: The first 10 show on computers before "Show more". Drag photos to change the order.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{description}'
-            fields:
-              - name: image
-                label: Photo
-                description: JPG or PNG. Photos under 1 MB load fastest.
-                type: image
-                required: true
-                options:
-                  path: images/gallery
-              - name: description
-                label: Short description
-                description: Describe the cake in a few words, for example "Pink butterfly birthday cake". Used for people who use screen readers and by search engines.
-                type: string
+  - name: about
+    label: 5. Meet the baker
+    icon: User
+    type: file
+    path: content/about.json
+    fields:
+      - name: title
+        label: Heading
+        type: string
+      - name: greeting
+        label: Greeting
+        type: string
+      - name: story
+        label: Story
+        description: Leave an empty line between paragraphs.
+        type: text
+      - name: signature
+        label: Signature
+        type: string
+      - name: photo
+        label: Baker photo
+        description: A portrait photo (taller than it is wide) fits the arch best. Leave empty to show the placeholder.
+        type: image
 
-      - name: about
-        label: Meet the baker
-        type: object
-        fields:
-          - name: title
-            label: Heading
-            type: string
-          - name: greeting
-            label: Greeting
-            type: string
-          - name: story
-            label: Story
-            description: Leave an empty line between paragraphs.
-            type: text
-          - name: signature
-            label: Signature
-            type: string
-          - name: photo
-            label: Baker photo
-            description: A portrait photo (taller than it is wide) fits the arch best. Leave empty to show the placeholder.
-            type: image
+  - name: footer
+    label: 6. Footer (bottom of page)
+    icon: LayoutBottom
+    type: file
+    path: content/footer.json
+    fields:
+      - name: blurb
+        label: Line under the logo
+        type: text
+      - name: explore_heading
+        label: Heading above the page links
+        type: string
+      - name: contact_heading
+        label: Heading above the contact details
+        type: string
+      - name: notes_heading
+        label: Heading above the notes
+        type: string
+      - name: notes
+        label: Notes
+        description: Each note shows as its own paragraph.
+        type: text
+        list: true
+      - name: copyright_name
+        label: Name after the © year
+        type: string
 
-      - name: footer
-        label: Footer
-        type: object
-        fields:
-          - name: blurb
-            label: Line under the logo
-            type: text
-          - name: notes
-            label: Good to know
-            description: Each note shows as its own paragraph.
-            type: text
-            list: true
+  - name: page
+    label: 7. Page details (browser tab and Google)
+    icon: Search01
+    type: file
+    path: content/page.json
+    fields:
+      - name: business_name
+        label: Business name
+        description: Used for the logo's description and other places the name appears behind the scenes.
+        type: string
+      - name: browser_title
+        label: Browser tab title
+        description: The text on the browser tab and the title Google shows in search results.
+        type: string
+      - name: description
+        label: Description for Google
+        description: One or two sentences about the bakery that search engines may show under the title.
+        type: text
