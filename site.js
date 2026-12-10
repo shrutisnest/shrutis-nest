@@ -1,4 +1,4 @@
-/* Shruti's Nest: builds the page from content/site.json.
+/* Shruti's Nest: builds the page from the files in the content folder.
    Edit the words and photos in Pages CMS, not here. */
 (function () {
   'use strict';
@@ -40,10 +40,32 @@
   }
 
   function render(c) {
-    var menu = c.menu || {}, contact = c.contact || {}, gallery = c.gallery || {},
-        about = c.about || {}, footer = c.footer || {};
+    var top = c.top || {}, menu = c.menu || {}, contact = c.contact || {}, gallery = c.gallery || {},
+        about = c.about || {}, footer = c.footer || {}, page = c.page || {};
+    var biz = page.business_name || 'Shruti’s Nest';
 
-    text('tagline', c.tagline);
+    // Page details (browser tab and search engines)
+    if (page.browser_title) document.title = page.browser_title;
+    if (page.description) {
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', page.description);
+    }
+
+    // Top of page: logo, headline, menu button names
+    if (top.logo) {
+      var logo = src(top.logo);
+      ['logoMain', 'logoSmall', 'logoFoot'].forEach(function (id) { $(id).src = logo; });
+      $('favicon').href = logo;
+    }
+    $('logoMain').alt = biz;
+    $('logoFoot').alt = biz;
+    $('logoSmallLink').setAttribute('aria-label', biz + ', back to top');
+    text('tagline', top.headline);
+    var labels = top.menu_labels || {};
+    [].forEach.call(document.querySelectorAll('[data-label]'), function (a) {
+      var v = labels[a.getAttribute('data-label')];
+      if (v) a.textContent = v;
+    });
 
     // Cake menu
     text('menuTitle', menu.title);
@@ -60,12 +82,15 @@
       ms.appendChild(sec);
     });
 
-    // Contact
+    // Get in touch
     text('contactTitle', contact.title);
     text('contactText', contact.text);
+    if (contact.whatsapp_button) text('waBtnText', contact.whatsapp_button);
+    if (contact.instagram_button) text('igBtn', contact.instagram_button);
+    if (contact.qr_caption) text('qrCaption', contact.qr_caption);
     var wa = whatsappLink(contact.whatsapp_number, contact.whatsapp_message);
     var ig = instagramLink(contact.instagram_handle);
-    var igName = contact.instagram_handle ? '@' + String(contact.instagram_handle).replace(/^@/, '') : '';
+    var igName = contact.instagram_handle ? '@' + String(contact.instagram_handle).trim().replace(/^@/, '') : '';
     if (wa) {
       showLink($('waBtn'), wa);
       showLink($('waNum'), wa, contact.whatsapp_number);
@@ -79,12 +104,13 @@
     } else {
       $('igBtn').hidden = true; $('footIgItem').hidden = true;
     }
-    if (contact.qr_image) { $('qrImg').src = src(contact.qr_image); }
+    if (contact.qr_image && wa) { $('qrImg').src = src(contact.qr_image); }
     else { $('qrFig').hidden = true; }
 
-    // Gallery
+    // Cake gallery
     text('galTitle', gallery.title);
     text('galIntro', gallery.intro);
+    if (gallery.show_more_button) text('more', gallery.show_more_button);
     var grid = $('cakeGrid');
     grid.textContent = '';
     (gallery.photos || []).forEach(function (ph) {
@@ -97,7 +123,7 @@
       btn.setAttribute('aria-label', 'View larger: ' + (ph.description || 'cake photo'));
       var img = document.createElement('img');
       img.src = src(ph.image);
-      img.alt = ph.description || 'Cake by Shruti’s Nest';
+      img.alt = ph.description || ('Cake by ' + biz);
       img.loading = 'lazy';
       img.decoding = 'async';
       btn.appendChild(img);
@@ -105,7 +131,7 @@
       grid.appendChild(fig);
     });
 
-    // About
+    // Meet the baker
     text('about-title', about.title);
     text('aboutHello', about.greeting);
     paragraphs($('aboutStory'), about.story);
@@ -121,6 +147,10 @@
 
     // Footer
     text('footBlurb', footer.blurb);
+    if (footer.explore_heading) text('footExploreH', footer.explore_heading);
+    if (footer.contact_heading) text('footContactH', footer.contact_heading);
+    if (footer.notes_heading) text('footNotesH', footer.notes_heading);
+    text('copyName', footer.copyright_name || biz);
     var fn = $('footNotes');
     fn.textContent = '';
     (footer.notes || []).forEach(function (n) {
@@ -220,14 +250,21 @@
   text('year', String(new Date().getFullYear()));
   initTopbar();
 
-  fetch('content/site.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (c) {
-      render(c);
-      initGallery();
-      initLightbox();
-      // Jump to a section if the address ends in #gallery, #about and so on.
-      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-    })
-    .catch(function () { $('loadNote').hidden = false; });
+  // Each part of the page has its own file in the content folder (one per menu item in Pages CMS).
+  var parts = ['top', 'menu', 'contact', 'gallery', 'about', 'footer', 'page'];
+  Promise.all(parts.map(function (name) {
+    return fetch('content/' + name + '.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { return { name: name, data: d }; },
+            function () { return { name: name, data: null }; });
+  })).then(function (results) {
+    var c = {}, loaded = 0;
+    results.forEach(function (r) { if (r.data) { c[r.name] = r.data; loaded++; } });
+    if (!c.menu || !loaded) $('loadNote').hidden = false;
+    render(c);
+    initGallery();
+    initLightbox();
+    // Jump to a section if the address ends in #gallery, #about and so on.
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  });
 })();

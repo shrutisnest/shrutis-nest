@@ -1,0 +1,18 @@
+{
+  "title": "Our Cakes",
+  "intro": "Every cake is baked fresh in a home kitchen.",
+  "sections": [
+    {
+      "name": "Classic Cakes",
+      "flavours": "Dutch Chocolate, Vanilla"
+    },
+    {
+      "name": "Speciality Fillings",
+      "flavours": "Mango, Strawberry, Blackforest, Pineapple, Butterscotch*, Rose-Pistachio*, Chocolate Truffle, Ferrero Rocher*"
+    },
+    {
+      "name": "Premium Cakes",
+      "flavours": "Rasmalai*, Gulabjamun, Pinacolada, Tiramisu, Banana Toffee Nut*, Coffee-Coconut"
+    }
+  ]
+}

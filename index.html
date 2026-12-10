@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shruti’s Nest | Freshly Baked Cakes</title>
 <meta name="description" content="Shruti’s Nest is a home bakery baking fresh cakes since 2020. See the cake menu, browse the gallery, meet the baker and get in touch on WhatsApp or Instagram.">
-<link rel="icon" href="images/logo.png">
+<link rel="icon" id="favicon" href="images/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Marcellus&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ebe9f2;--panel:#fff;--ink:#231b44;--muted:#655d86;--accent:#43308f;--btn:#43308f;--btn-ink:#fff;--band:#43308f;--band-ink:#fff;--rule:#e2def0;--line:#b0399a;color-scheme:light;
@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--line);outline-offse
 .site-foot{background:#251b4d;color:#e9e5f6;margin-top:8px;font-size:.92rem}
 .foot-in{max-width:1000px;margin:0 auto;padding:48px 24px 32px;display:grid;gap:32px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .foot-brand,.foot-col:last-child{grid-column:1/-1}
-.foot-brand img{display:block;width:132px;height:auto;margin:0 0 14px}
+.foot-brand img{display:block;width:132px;height:auto;margin:0 0 14px;filter:brightness(0) invert(1)}
 .foot-brand p{margin:0;max-width:30ch;color:#c6bfe2;line-height:1.6}
 .foot-col h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.15rem;color:#fff;margin:0 0 14px;letter-spacing:.02em}
 .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -143,14 +143,14 @@ dialog.lb .x{position:absolute;top:-44px;right:0;background:#fff;color:#231b44;b
 <body>
 <div class="topbar" id="topbar">
   <div class="topbar-in">
-    <a href="#top-of-page" class="topbar-logo" aria-label="Shruti’s Nest, back to top"><img src="images/logo.png" alt="" width="407" height="383"></a>
-    <nav class="topbar-nav" aria-label="Sections"><a href="#cakes">Our Cakes</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a href="#top-of-page" class="topbar-logo" id="logoSmallLink" aria-label="Shruti’s Nest, back to top"><img id="logoSmall" src="images/logo.png" alt="" width="407" height="383"></a>
+    <nav class="topbar-nav" aria-label="Sections"><a href="#cakes" data-label="cakes">Our Cakes</a><a href="#gallery" data-label="gallery">Gallery</a><a href="#about" data-label="about">About</a><a href="#contact" data-label="contact">Contact</a></nav>
   </div>
 </div>
 <header class="head" id="top-of-page">
-  <img class="logo" src="images/logo.png" alt="Shruti’s Nest, since 2020" width="407" height="383">
+  <img class="logo" id="logoMain" src="images/logo.png" alt="Shruti’s Nest, since 2020" width="407" height="383">
   <h1 class="tag" id="tagline"></h1>
-  <nav class="nav" aria-label="Page sections"><a class="btn" href="#cakes">Our Cakes</a><a class="btn o" href="#gallery">Gallery</a><a class="btn o" href="#about">About</a><a class="btn o" href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Page sections"><a class="btn" href="#cakes" data-label="cakes">Our Cakes</a><a class="btn o" href="#gallery" data-label="gallery">Gallery</a><a class="btn o" href="#about" data-label="about">About</a><a class="btn o" href="#contact" data-label="contact">Contact</a></nav>
 </header>
 <p class="load-note" id="loadNote" hidden>The cake menu could not be loaded right now. Please refresh the page in a moment.</p>
 <noscript><p class="load-note">Please turn on JavaScript to see the cake menu and gallery.</p></noscript>
@@ -164,11 +164,11 @@ dialog.lb .x{position:absolute;top:-44px;right:0;background:#fff;color:#231b44;b
     <p id="contactText"></p>
     <div class="contact-row">
       <div class="contact-actions">
-        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></svg>Chat on WhatsApp</a>
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></svg><span id="waBtnText">Chat on WhatsApp</span></a>
         <p class="wa-num" id="waNumWrap">WhatsApp: <a id="waNum" href="#" target="_blank" rel="noopener"></a></p>
         <a class="btn ghost" id="igBtn" href="#" target="_blank" rel="noopener">Message us on Instagram</a>
       </div>
-      <figure class="qr" id="qrFig"><img id="qrImg" alt="QR code that opens a WhatsApp chat with Shruti’s Nest" width="176" height="176" style="display:block;width:100%;height:auto"><figcaption>Scan with your phone camera to chat on WhatsApp</figcaption></figure>
+      <figure class="qr" id="qrFig"><img id="qrImg" alt="QR code that opens a WhatsApp chat with Shruti’s Nest" width="176" height="176" style="display:block;width:100%;height:auto"><figcaption id="qrCaption">Scan with your phone camera to chat on WhatsApp</figcaption></figure>
     </div>
   </div>
 </main>
@@ -198,27 +198,27 @@ dialog.lb .x{position:absolute;top:-44px;right:0;background:#fff;color:#231b44;b
 <footer class="site-foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <img src="images/logo-white.png" alt="Shruti’s Nest, since 2020" width="407" height="383" loading="lazy">
+      <img id="logoFoot" src="images/logo.png" alt="Shruti’s Nest, since 2020" width="407" height="383" loading="lazy">
       <p id="footBlurb"></p>
     </div>
     <nav class="foot-col" aria-label="Footer">
-      <h2>Explore</h2>
-      <ul><li><a href="#cakes">Our Cakes</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <h2 id="footExploreH">Explore</h2>
+      <ul><li><a href="#cakes" data-label="cakes">Our Cakes</a></li><li><a href="#gallery" data-label="gallery">Gallery</a></li><li><a href="#about" data-label="about">About</a></li><li><a href="#contact" data-label="contact">Contact</a></li></ul>
     </nav>
     <div class="foot-col">
-      <h2>Contact</h2>
+      <h2 id="footContactH">Contact</h2>
       <ul>
         <li id="footWaItem"><span class="lbl">WhatsApp</span><a id="footWa" href="#" target="_blank" rel="noopener"></a></li>
         <li id="footIgItem"><span class="lbl">Instagram</span><a id="footIg" href="#" target="_blank" rel="noopener"></a></li>
       </ul>
     </div>
     <div class="foot-col" id="footNotesCol">
-      <h2>Good to know</h2>
+      <h2 id="footNotesH">Good to know</h2>
       <div id="footNotes"></div>
     </div>
   </div>
   <div class="foot-bar">
-    <span>© <span id="year"></span> Shruti’s Nest</span>
+    <span>© <span id="year"></span> <span id="copyName">Shruti’s Nest</span></span>
     <a href="#top-of-page" class="to-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Back to top</a>
   </div>
 </footer>
