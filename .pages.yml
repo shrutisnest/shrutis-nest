@@ -1,0 +1,140 @@
+# Pages CMS setup for Shruti's Nest.
+# This tells the editing dashboard (app.pagescms.org) which parts of the website can be changed.
+
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, gif, svg]
+  rename: safe
+
+content:
+  - name: website
+    label: Website content
+    type: file
+    path: content/site.json
+    fields:
+      - name: tagline
+        label: Headline under the logo
+        type: string
+        required: true
+
+      - name: menu
+        label: Cake menu
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: intro
+            label: Line under the heading
+            type: string
+          - name: sections
+            label: Cake groups
+            description: Add, remove or drag groups to reorder them.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - name: name
+                label: Group name
+                type: string
+                required: true
+              - name: flavours
+                label: Flavours
+                description: Separate flavours with commas. Put * after any flavour that contains nuts.
+                type: text
+
+      - name: contact
+        label: Get in touch
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: text
+            label: Message under the heading
+            type: text
+          - name: whatsapp_number
+            label: WhatsApp number
+            description: Include the country code, for example +91 96641 25436. Leave empty to hide WhatsApp.
+            type: string
+          - name: whatsapp_message
+            label: Ready-made WhatsApp message
+            description: Text that appears in the chat box when someone taps "Chat on WhatsApp". They can change it before sending.
+            type: string
+          - name: instagram_handle
+            label: Instagram username
+            description: Without the @, for example shrutiznest. Leave empty to hide Instagram.
+            type: string
+          - name: qr_image
+            label: WhatsApp QR code
+            description: Shown on computers only. If the WhatsApp number changes, upload a new QR code here (in the WhatsApp app, Settings, then the QR icon next to your name).
+            type: image
+
+      - name: gallery
+        label: Cake gallery
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: intro
+            label: Line under the heading
+            type: string
+          - name: photos
+            label: Photos
+            description: The first 10 show on computers before "Show more". Drag photos to change the order.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{description}'
+            fields:
+              - name: image
+                label: Photo
+                description: JPG or PNG. Photos under 1 MB load fastest.
+                type: image
+                required: true
+                options:
+                  path: images/gallery
+              - name: description
+                label: Short description
+                description: Describe the cake in a few words, for example "Pink butterfly birthday cake". Used for people who use screen readers and by search engines.
+                type: string
+
+      - name: about
+        label: Meet the baker
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: greeting
+            label: Greeting
+            type: string
+          - name: story
+            label: Story
+            description: Leave an empty line between paragraphs.
+            type: text
+          - name: signature
+            label: Signature
+            type: string
+          - name: photo
+            label: Baker photo
+            description: A portrait photo (taller than it is wide) fits the arch best. Leave empty to show the placeholder.
+            type: image
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: blurb
+            label: Line under the logo
+            type: text
+          - name: notes
+            label: Good to know
+            description: Each note shows as its own paragraph.
+            type: text
+            list: true
