@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shruti’s Nest | Freshly Baked Cakes</title>
+<meta name="description" content="Shruti’s Nest is a home bakery baking fresh cakes since 2020. See the cake menu, browse the gallery, meet the baker and get in touch on WhatsApp or Instagram.">
+<link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Marcellus&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe9f2;--panel:#fff;--ink:#231b44;--muted:#655d86;--accent:#43308f;--btn:#43308f;--btn-ink:#fff;--band:#43308f;--band-ink:#fff;--rule:#e2def0;--line:#b0399a;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-palette="blush"]{--bg:#f8e9ee;--rule:#f1dce4}
+:root[data-palette="stone"]{--bg:#efeeee;--ink:#1f1b2e;--accent:#2c2250;--btn:#a02f8c;--band:#2c2250;--rule:#e6e4e8}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+h2,h3,.price{font-family:Marcellus,Georgia,serif;font-weight:400}
+.head{text-align:center;padding:34px 20px 0}
+.logo{display:block;width:min(230px,58vw);height:auto;margin:0 auto}
+.tag{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.5rem,5.4vw,2.1rem);line-height:1.25;margin:14px auto 0;max-width:20ch;color:var(--accent)}
+.head .btn{margin-top:20px}
+.nav{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin-top:22px}
+.head .nav .btn{margin-top:0;padding:10px 15px;font-size:.9rem}
+@media (max-width:400px){.nav{gap:6px;flex-wrap:wrap}.head .nav .btn{padding:9px 12px;font-size:.84rem}}
+.nav .btn.o{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.order{scroll-margin-top:20px}
+.contact-h{font-size:1.5rem;margin:0 0 6px;color:var(--accent)}
+.contact-row{display:flex;flex-direction:column;align-items:center;gap:14px}
+.contact-actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn.wa{display:inline-flex;align-items:center;gap:10px}
+.btn.wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);padding:13px 30px}
+.order .wa-num{margin:0;font-size:.92rem;color:var(--muted)}
+.order .wa-num a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.qr{display:none;margin:0}
+@media (min-width:720px){
+.contact-row{flex-direction:row;justify-content:center;align-items:center;gap:40px;margin-top:6px}
+.contact-actions{align-items:flex-start}
+.qr{display:block;width:176px;padding:12px;background:#fff;border:1px solid var(--rule);border-radius:16px}
+.qr svg{display:block;width:100%;height:auto}
+.qr figcaption{margin:8px 0 0;font-size:.78rem;line-height:1.4;color:#655d86;text-align:center}
+}
+.card{max-width:720px;margin:30px auto 0;background:var(--panel);border-radius:50% 50% 0 0 / 190px 190px 0 0;padding:100px 36px 48px}
+.card h2{text-align:center;font-size:clamp(2rem,7vw,2.7rem);margin:0;color:var(--accent);letter-spacing:.02em}
+.size{text-align:center;color:var(--muted);margin:4px 0 36px;font-size:.95rem}
+.tier{padding:24px 0;border-top:1px solid var(--rule);text-align:center}
+.tier h3{font-size:1.4rem;margin:0}
+.tier p{margin:4px auto 0;color:var(--muted);max-width:46ch}
+.order{text-align:center;border-top:1px solid var(--rule);padding-top:36px}
+.order p{margin:0 0 18px;color:var(--muted)}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:15px 34px;border-radius:999px;transition:opacity .15s}
+.btn:hover{opacity:.88}
+a:focus-visible,button:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(35,27,68,.08);transform:translateY(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.topbar.show{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+.topbar-in{max-width:1000px;margin:0 auto;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar-logo{display:block;flex:0 0 auto}
+.topbar-logo img{display:block;height:46px;width:auto}
+.topbar-nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.92rem}
+.topbar-nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.topbar-nav a:hover{color:var(--accent);border-bottom-color:var(--line)}
+.topbar a:focus-visible{outline:2px solid var(--line);outline-offset:3px;border-radius:4px}
+#cakes,#gallery,#about,#contact{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
+@media (max-width:520px){.topbar-nav{gap:13px;font-size:.84rem}.topbar-in{padding:0 12px}.topbar-logo img{height:42px}}
+@media (max-width:340px){.topbar-nav a:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){.topbar,.topbar.show{transition:none}}
+.site-foot{background:#251b4d;color:#e9e5f6;margin-top:8px;font-size:.92rem}
+.foot-in{max-width:1000px;margin:0 auto;padding:48px 24px 32px;display:grid;gap:32px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot-brand,.foot-col:last-child{grid-column:1/-1}
+.foot-brand img{display:block;width:132px;height:auto;margin:0 0 14px}
+.foot-brand p{margin:0;max-width:30ch;color:#c6bfe2;line-height:1.6}
+.foot-col h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.15rem;color:#fff;margin:0 0 14px;letter-spacing:.02em}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-col a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
+.foot-col a:hover{border-bottom-color:#f4a3bd}
+.foot-col .lbl{display:block;font-size:.76rem;color:#a9a1cc;margin-bottom:1px}
+.foot-col p{margin:0 0 10px;color:#c6bfe2;line-height:1.6;max-width:34ch}
+.foot-bar{max-width:1000px;margin:0 auto;padding:18px 24px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.82rem;color:#a9a1cc}
+.to-top{display:inline-flex;align-items:center;gap:6px;color:#e9e5f6;text-decoration:none}
+.to-top svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.site-foot a:focus-visible{outline:2px solid #f4a3bd;outline-offset:3px}
+@media (min-width:720px){.foot-in{grid-template-columns:1.4fr .8fr 1fr 1.3fr;gap:40px}.foot-brand,.foot-col:last-child{grid-column:auto}}
+.band{background:var(--band);color:var(--band-ink);padding:26px 20px 30px;font-size:.84rem}
+.band div{max-width:720px;margin:0 auto}
+.band .h{font-family:Marcellus,serif;font-size:1.25rem;margin:0 0 10px;text-align:center}
+.band .h a{color:var(--band-ink);text-decoration:none}
+.band p{margin:3px 0;opacity:.92}
+::selection{background:#e4c9f0;color:#231b44}
+.gallery{max-width:1000px;margin:0 auto;padding:56px 18px 48px}
+.about{max-width:1000px;margin:0 auto;padding:8px 18px 64px;scroll-margin-top:20px}
+.about-in{background:var(--panel);border-radius:28px;padding:32px 24px 36px;display:grid;gap:28px;align-items:center}
+.baker-photo{margin:0 auto;width:100%;max-width:260px;aspect-ratio:4/5;border-radius:50% 50% 16px 16px / 34% 34% 16px 16px;overflow:hidden;border:1px solid var(--rule);background:linear-gradient(160deg,#fff,#dcd6f0)}
+.baker-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ph-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:.9rem}
+.ph-empty svg{width:64px;height:64px;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round}
+.about-text h2{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--accent);margin:0 0 10px;letter-spacing:.02em}
+.about-text p{margin:0 0 14px;color:var(--ink);max-width:56ch}
+.about-text .hello{font-family:Marcellus,Georgia,serif;font-size:1.35rem;color:var(--accent);margin-bottom:12px}
+.about-text .sign{font-family:"Kaushan Script",Marcellus,cursive;font-size:1.8rem;color:var(--line);margin:18px 0 0}
+@media (min-width:720px){
+.about-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:44px 48px}
+.baker-photo{max-width:none}
+}
+@media (max-width:719px){.about-text{text-align:center}.about-text p{margin-left:auto;margin-right:auto}}
+.gallery h2{text-align:center;font-size:clamp(1.8rem,6vw,2.4rem);color:var(--accent);margin:0 0 6px;letter-spacing:.02em}
+.gallery .lead{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ph[hidden]{display:none}
+.more-wrap{text-align:center;margin-top:28px}
+.more-btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.more-btn[hidden],.more-wrap[hidden]{display:none}
+.car-nav{display:none}
+.car-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.car-count{min-width:72px;text-align:center;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:719px){
+.gallery .grid{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -18px;padding:4px 11vw 10px;scrollbar-width:none}
+.gallery .grid::-webkit-scrollbar{display:none}
+.gallery .grid .ph{flex:0 0 78vw;min-width:0;scroll-snap-align:center}
+.gallery .more-wrap{display:none}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+}
+.more-count{margin:10px 0 0;color:var(--muted);font-size:.88rem}
+.ph{margin:0 0 14px;break-inside:avoid;border-radius:50% 50% 14px 14px / 34% 34% 14px 14px;overflow:hidden;background:linear-gradient(160deg,#fff,#dcd6f0);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem;border:1px solid var(--rule)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph span{padding:0 12px}
+.ph svg{display:block;margin:0 auto 6px;width:44px;height:44px;stroke:var(--line);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.t1{aspect-ratio:4/5}.t2{aspect-ratio:1/1}.t3{aspect-ratio:3/4}
+.ph{display:block;margin:0;aspect-ratio:4/5}
+.ph button.zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,760px);overflow:visible}
+dialog.lb::backdrop{background:rgba(35,27,68,.78)}
+dialog.lb img{display:block;max-width:100%;max-height:84vh;margin:0 auto;border-radius:14px}
+dialog.lb .x{position:absolute;top:-44px;right:0;background:#fff;color:#231b44;border:0;border-radius:999px;padding:8px 18px;font:600 .9rem Manrope,sans-serif;cursor:pointer}
+@media (max-width:560px){.card{padding:84px 22px 40px;border-radius:50% 50% 0 0 / 130px 130px 0 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+[hidden]{display:none!important}
+.load-note{max-width:640px;margin:40px auto;padding:0 20px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="#top-of-page" class="topbar-logo" aria-label="Shruti’s Nest, back to top"><img src="images/logo.png" alt="" width="407" height="383"></a>
+    <nav class="topbar-nav" aria-label="Sections"><a href="#cakes">Our Cakes</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</div>
+<header class="head" id="top-of-page">
+  <img class="logo" src="images/logo.png" alt="Shruti’s Nest, since 2020" width="407" height="383">
+  <h1 class="tag" id="tagline"></h1>
+  <nav class="nav" aria-label="Page sections"><a class="btn" href="#cakes">Our Cakes</a><a class="btn o" href="#gallery">Gallery</a><a class="btn o" href="#about">About</a><a class="btn o" href="#contact">Contact</a></nav>
+</header>
+<p class="load-note" id="loadNote" hidden>The cake menu could not be loaded right now. Please refresh the page in a moment.</p>
+<noscript><p class="load-note">Please turn on JavaScript to see the cake menu and gallery.</p></noscript>
+
+<main class="card" id="cakes">
+  <h2 id="menuTitle"></h2>
+  <p class="size" id="menuIntro"></p>
+  <div id="menuSections"></div>
+  <div class="order" id="contact">
+    <h3 class="contact-h" id="contactTitle"></h3>
+    <p id="contactText"></p>
+    <div class="contact-row">
+      <div class="contact-actions">
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></svg>Chat on WhatsApp</a>
+        <p class="wa-num" id="waNumWrap">WhatsApp: <a id="waNum" href="#" target="_blank" rel="noopener"></a></p>
+        <a class="btn ghost" id="igBtn" href="#" target="_blank" rel="noopener">Message us on Instagram</a>
+      </div>
+      <figure class="qr" id="qrFig"><img id="qrImg" alt="QR code that opens a WhatsApp chat with Shruti’s Nest" width="176" height="176" style="display:block;width:100%;height:auto"><figcaption>Scan with your phone camera to chat on WhatsApp</figcaption></figure>
+    </div>
+  </div>
+</main>
+
+<section class="gallery" id="gallery">
+  <h2 id="galTitle"></h2>
+  <p class="lead" id="galIntro"></p>
+  <div class="grid" id="cakeGrid" role="region" aria-label="Cake photos"></div>
+  <div class="car-nav"><button type="button" class="car-btn" id="carPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="car-count" id="carCount"></span><button type="button" class="car-btn" id="carNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="more-wrap"><button type="button" class="btn more-btn" id="more">Show more cakes</button><p class="more-count" id="morec" aria-live="polite"></p></div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about-in">
+    <figure class="baker-photo" id="bakerPhoto">
+      <div class="ph-empty" role="img" aria-label="Photo of the baker coming soon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M9 41c1.5-8 7.5-12 15-12s13.5 4 15 12"/></svg><span>Photo coming soon</span></div>
+    </figure>
+    <div class="about-text">
+      <h2 id="about-title"></h2>
+      <p class="hello" id="aboutHello"></p>
+      <div id="aboutStory"></div>
+      <p class="sign" id="aboutSign"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="images/logo-white.png" alt="Shruti’s Nest, since 2020" width="407" height="383" loading="lazy">
+      <p id="footBlurb"></p>
+    </div>
+    <nav class="foot-col" aria-label="Footer">
+      <h2>Explore</h2>
+      <ul><li><a href="#cakes">Our Cakes</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    </nav>
+    <div class="foot-col">
+      <h2>Contact</h2>
+      <ul>
+        <li id="footWaItem"><span class="lbl">WhatsApp</span><a id="footWa" href="#" target="_blank" rel="noopener"></a></li>
+        <li id="footIgItem"><span class="lbl">Instagram</span><a id="footIg" href="#" target="_blank" rel="noopener"></a></li>
+      </ul>
+    </div>
+    <div class="foot-col" id="footNotesCol">
+      <h2>Good to know</h2>
+      <div id="footNotes"></div>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© <span id="year"></span> Shruti’s Nest</span>
+    <a href="#top-of-page" class="to-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Back to top</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Cake photo"><button type="button" class="x" id="lbx">Close</button><img id="lbi" alt=""></dialog>
+<script src="site.js" defer></script>
+</body>
+</html>
